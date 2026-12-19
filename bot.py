@@ -9,7 +9,7 @@ class H(BaseHTTPRequestHandler):
 threading.Thread(target=lambda:HTTPServer(("0.0.0.0",int(os.environ.get("PORT",10000))),H).serve_forever(),daemon=True).start()
 def price():
  try:
-  r=requests.get("https://query1.finance.yahoo.com/v8/finance/chart/EURUSD=X?interval=1m&range=1d",headers={"User-Agent":"Mozilla/5.0"},timeout=10)
+  r=requests.get("https://query1.finance.yahoo.com/v8/finance/chart/EURUSD=X?interval=5m&range=1d",headers={"User-Agent":"Mozilla/5.0"},timeout=10)
   d=r.json()["chart"]["result"][0]
   c=[x for x in d["indicators"]["quote"][0]["close"] if x]
   return c
@@ -33,6 +33,6 @@ while True:
     else:
      avg=sum(c[-20:])/20;last=c[-1]
      s="شراء CALL 🟢" if last>avg else "بيع PUT 🔴"
-     send(chat,f"EUR/USD\nالسعر: {last:.5f}\nالاشارة: {s}\nالمدة: 1 دقيقة")
+     send(chat,f"EUR/USD\nالسعر: {last:.5f}\nالاشارة: {s}\nالمدة: 5 دقيقة")
  except Exception as e:
   print(e,flush=True);time.sleep(5)
